@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tostado & Co. - Café de Especialidad</title>
+    
+    <!-- Fuentes de Google: Playfair Display para títulos elegantes e Inter para lectura fluida -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de CSS para paleta de colores y tipografías */
+        :root {
+            --bg-color: #faf7f2;
+            --text-color: #2c1d11;
+            --accent-color: #c29b6e;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --header-height: 80px;
+        }
+
+        /* Reinicio de estilos básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Títulos globales */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            height: var(--header-height);
+            background-color: rgba(250, 247, 242, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(44, 29, 17, 0.08);
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        /* Navegación */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .header-cta {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .header-cta:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Botón de Menú Móvil */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-color);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            align-items: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-badge {
+            align-self: flex-start;
+            background-color: rgba(194, 155, 110, 0.1);
+            color: var(--accent-color);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.15;
+        }
+
+        .hero-title span {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent-color);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: rgba(44, 29, 17, 0.85);
+            max-width: 540px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(44, 29, 17, 0.3);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-color);
+            background-color: rgba(44, 29, 17, 0.04);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(44, 29, 17, 0.12);
+        }
+
+        /* SECCIÓN MENÚ DESTACADO */
+        .menu-section {
+            padding: 6rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(44, 29, 17, 0.08);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-color);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background-color: #fff;
+            border: 1px solid rgba(44, 29, 17, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(44, 29, 17, 0.04);
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .menu-card-title {
+            font-size: 1.35rem;
+            color: var(--text-color);
+        }
+
+        .menu-card-price {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .menu-card-desc {
+            font-size: 0.95rem;
+            color: rgba(44, 29, 17, 0.75);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* SECCIÓN NOSOTROS (Nuevo) */
+        .about-section {
+            padding: 6rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(44, 29, 17, 0.08);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            line-height: 1.2;
+        }
+
+        .about-desc {
+            font-size: 1.05rem;
+            color: rgba(44, 29, 17, 0.8);
+            font-weight: 300;
+        }
+
+        .about-highlight {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.25rem;
+            font-style: italic;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            font-weight: 400;
+        }
+
+        .about-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(44, 29, 17, 0.08);
+        }
+
+        /* SECCIÓN DE CONTACTO */
+        .contact-section {
+            background-color: rgba(44, 29, 17, 0.02);
+            border-top: 1px solid rgba(44, 29, 17, 0.08);
+            padding: 6rem 1.5rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        .contact-info p {
+            color: rgba(44, 29, 17, 0.8);
+            font-weight: 300;
+            max-width: 480px;
+        }
+
+        .contact-details {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            border-left: 2px solid var(--accent-color);
+            padding-left: 1.5rem;
+        }
+
+        .contact-item {
+            font-size: 0.95rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-color);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Formulario */
+        .contact-form {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(44, 29, 17, 0.05);
+            box-shadow: 0 10px 30px rgba(44, 29, 17, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(44, 29, 17, 0.6);
+        }
+
+        .form-control {
+            background-color: var(--bg-color);
+            border: 1px solid rgba(44, 29, 17, 0.12);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--text-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(194, 155, 110, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* RESPONSIVIDAD (Media Queries) */
+        @media (max-width: 992px) {
+            .hero-container, .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-title, .about-title, .contact-info h2 {
+                font-size: 2.8rem;
+            }
+
+            .hero-image, .about-image {
+                aspect-ratio: 16/10;
+                max-height: 450px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+
+            .section-title, .contact-info h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-color);
+                border-bottom: 1px solid rgba(44, 29, 17, 0.08);
+                flex-direction: column;
+                padding: 2rem 1.5rem;
+                gap: 1.5rem;
+                transform: translateY(-120%);
+                transition: transform 0.4s ease-in-out;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+                z-index: 999;
+            }
+
+            nav.active {
+                transform: translateY(0);
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                width: 100%;
+            }
+
+            .header-cta {
+                width: 100%;
+                text-align: center;
+            }
+
+            /* Animación del menú móvil */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .contact-form {
+                padding: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                Tostado<span>&Co.</span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <a href="#contacto" class="header-cta">Reservar Mesa</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <!-- Columna de Contenido -->
+            <div class="hero-content">
+                <span class="hero-badge">Tostado con calma • Servido con alma</span>
+                <h1 class="hero-title">
+                    Tu momento de <span>pausa</span> en cada taza.
+                </h1>
+                <p class="hero-desc">
+                    Te damos la bienvenida a un refugio donde el tiempo se detiene. Seleccionamos granos de especialidad de pequeñas fincas y los tostamos con paciencia para entregarte un café honesto, complejo y profundamente reconfortante.
+                </p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn btn-primary">Explorar el menú</a>
+                    <a href="#contacto" class="btn btn-secondary">Reservar una mesa</a>
+                </div>
+            </div>
+
+            <!-- Columna de la Imagen -->
+            <div class="hero-visual">
+                <img 
+                    src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?q=80&w=800&auto=format&fit=crop" 
+                    alt="Taza de café espresso con latte art sobre una mesa minimalista" 
+                    class="hero-image"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN MENÚ DESTACADO -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <span class="section-badge">La Selección de la Casa</span>
+            <h2 class="section-title">Nuestras Bebidas Destacadas</h2>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Bebida 1 -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <h3 class="menu-card-title">Flat White de la Casa</h3>
+                    <span class="menu-card-price">$3.80</span>
+                </div>
+                <p class="menu-card-desc">
+                    Doble shot de espresso balanceado con leche emulsionada a la temperatura perfecta para realzar su dulzor natural y sedosidad.
+                </p>
+            </div>
+
+            <!-- Bebida 2 -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <h3 class="menu-card-title">Filtrado V60 de Origen</h3>
+                    <span class="menu-card-price">$4.20</span>
+                </div>
+                <p class="menu-card-desc">
+                    Un café limpio y de cuerpo ligero. Extraído gota a gota con mimo para destacar las notas florales y frutales de nuestro grano de la semana.
+                </p>
+            </div>
+
+            <!-- Bebida 3 -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <h3 class="menu-card-title">Cold Brew Infundido</h3>
+                    <span class="menu-card-price">$4.50</span>
+                </div>
+                <p class="menu-card-desc">
+                    Macerado en frío lentamente durante 18 horas, logrando una textura redonda y dulce, acompañado de un toque sutil de vainilla orgánica.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <section class="about-section" id="nosotros">
+        <div class="about-container">
+            <!-- Contenido Narrativo -->
+            <div class="about-content">
+                <span class="section-badge">Nuestra Filosofía</span>
+                <h2 class="about-title">Tostamos con ciencia, servimos con alma.</h2>
+                <p class="about-desc">
+                    Detrás de cada taza hay un cálculo meticuloso. Cada mañana, nuestro equipo calibra la curva de temperatura del tostador basándose en la humedad y la presión atmosférica del día. Esto no es solo técnica: es la única forma de liberar los aceites esenciales y los azúcares naturales que definen el <em>terroir</em> (el sabor de la tierra) de nuestros granos.
+                </p>
+                <p class="about-highlight">
+                    "No negociamos con intermediarios comerciales; compramos microlotes directamente a pequeños caficultores en Colombia y Etiopía, asegurando que reciban hasta un 40% más que el precio estándar de mercado."
+                </p>
+                <p class="about-desc">
+                    Al sentarte en nuestras mesas, no solo disfrutas de un perfil aromático único, sino que formas parte de un ciclo honesto, transparente y sostenible que valora verdaderamente el esfuerzo del campo.
+                </p>
+            </div>
+
+            <!-- Visual de Nosotros -->
+            <div class="about-visual">
+                <img 
+                    src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop" 
+                    alt="Barista preparando café con detenimiento" 
+                    class="about-image"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section class="contact-section" id="contacto">
+        <div class="contact-container">
+            <!-- Información Izquierda -->
+            <div class="contact-info">
+                <h2>¿Hablamos sobre buen café?</h2>
+                <p>
+                    Nos encanta compartir y conversar sobre cada origen. Escríbenos para organizar catas grupales, reservar el espacio para un evento íntimo o simplemente saludarnos.
+                </p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <strong>Nuestra Dirección</strong>
+                        Calle del Grano 124, Barrio Histórico
+                    </div>
+                    <div class="contact-item">
+                        <strong>Horario de Bienvenida</strong>
+                        Lunes a Sábado: 8:00 a.m. - 8:00 p.m.
+                    </div>
+                    <div class="contact-item">
+                        <strong>Contacto Directo</strong>
+                        hola@tostadoyco.com | +123 456 789
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario Derecha -->
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Tu nombre completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" name="message" class="form-control" placeholder="¿En qué te podemos ayudar?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Script para la interactividad del menú móvil -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cierra el menú al hacer clic en un enlace de navegación
+        document.querySelectorAll('.nav-links a, .header-cta').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
